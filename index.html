@@ -3,321 +3,317 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reuel Belizaire | Applied Data Science & AI Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Reuel Belizaire | Data Science & Applied AI Portfolio</title>
   <style>
     :root {
-      --bg: #050a14;
-      --surface: rgba(15, 23, 42, 0.72);
-      --border: rgba(148, 163, 184, 0.16);
+      --bg: #0b1120;
+      --card-bg: #111827;
+      --border: #1e293b;
       --accent: #38bdf8;
-      --emerald: #10b981;
+      --accent-green: #34d399;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.11), transparent 38%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.12), transparent 40%),
-        radial-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px;
-      color: #f8fafc;
-      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.25rem 4rem;
     }
 
-    h1, h2, h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
     }
 
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .glass-card {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    header h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
       border: 1px solid var(--border);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 999px;
+      background: var(--card-bg);
+      transition: border-color 0.2s, transform 0.2s;
     }
 
-    .glass-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    .links a:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-header h2 {
+      font-size: 1.45rem;
+      color: #f8fafc;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tech-stack span {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      background: #1e293b;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      background: #0f172a;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.02);
+      border-color: var(--accent);
+    }
+
+    .repo-link {
+      display: inline-block;
+      margin-top: 1.15rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .repo-link:hover { text-decoration: underline; }
+
+    /* Lightbox modal */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
-
-  <!-- Top Navigation -->
-  <nav class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#050a14]/80 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <a href="#" class="mono text-sm font-bold tracking-wider text-sky-400">
-        RB<span class="text-slate-400">.data</span>
-      </a>
-      <div class="flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#projects" class="hover:text-white transition">Projects</a>
-        <a href="#stack" class="hover:text-white transition">Stack</a>
-        <a href="#about" class="hover:text-white transition">About</a>
-        <a href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener noreferrer"
-           class="rounded-full border border-sky-400/40 bg-sky-400/10 px-4 py-1.5 text-sky-300 hover:bg-sky-400/20 transition">
-          GitHub ↗
-        </a>
+<body>
+  <div class="container">
+    <header>
+      <h1>Reuel Belizaire</h1>
+      <p>Data Science &amp; Applied AI Portfolio — Full-stack analytics, 3D geospatial databases, econometric modeling in R, and locally fine-tuned LLMs.</p>
+      <div class="links">
+        <a href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </div>
-  </nav>
+    </header>
 
-  <!-- Hero Section -->
-  <header class="mx-auto max-w-6xl px-6 pt-20 pb-16">
-    <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300 mono">
-      <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      Tampa, FL · M.S. Applied Data Science
-    </div>
+    <main class="projects">
 
-    <h1 class="mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl leading-[1.1]">
-      Reuel Belizaire
-      <span class="block bg-gradient-to-r from-sky-400 via-emerald-400 to-cyan-300 bg-clip-text text-transparent">
-        Data Science, SQL &amp; Applied AI
-      </span>
-    </h1>
-
-    <p class="mt-6 max-w-2xl text-lg text-slate-300 leading-relaxed">
-      I turn messy real-world datasets into relational pipelines, statistical models, and interactive web applications—combining Python, PostgreSQL, R, and local-first LLMs.
-    </p>
-
-    <div class="mt-8 flex flex-wrap items-center gap-4">
-      <a href="#projects"
-         class="rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-sky-400 transition">
-        View Featured Projects
-      </a>
-      <a href="https://www.linkedin.com/in/reuel-belizaire-1b49ab261/" target="_blank" rel="noopener noreferrer"
-         class="rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-slate-500 transition">
-        LinkedIn
-      </a>
-      <a href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener noreferrer"
-         class="rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-slate-500 transition">
-        GitHub Profile
-      </a>
-    </div>
-  </header>
-
-  <!-- Featured Projects -->
-  <section id="projects" class="mx-auto max-w-6xl px-6 py-12">
-    <div class="mb-10 flex items-end justify-between border-b border-slate-800 pb-4">
-      <div>
-        <p class="mono text-xs font-semibold uppercase tracking-widest text-sky-400">Selected Work</p>
-        <h2 class="mt-1 text-3xl font-bold text-white">Featured Projects</h2>
-      </div>
-      <span class="hidden sm:inline text-sm text-slate-400">4 end-to-end builds</span>
-    </div>
-
-    <div class="grid gap-8 md:grid-cols-2">
-
-      <!-- Project 1: K-12 School District ROI -->
-      <article class="glass-card flex flex-col overflow-hidden rounded-2xl">
-        <!-- Replace src with your screenshot: assets/k12-observatory.png -->
-        <div class="relative flex h-48 items-center justify-center bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 border-b border-slate-800">
-          <span class="mono text-xs text-sky-300/80 border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 rounded-lg">
-            [ Drop Screenshot: K-12 3D US Map / 3NF Schema ]
-          </span>
+      <!-- 1. K-12 Spatial Education Observatory -->
+      <section class="project-card">
+        <div class="project-header">
+          <h2>K-12 Spatial Education Observatory</h2>
+          <span class="badge">SQL · 3D WebGL</span>
         </div>
-        <div class="flex flex-1 flex-col p-6">
-          <div class="flex items-center justify-between">
-            <span class="mono text-xs font-semibold text-emerald-400">DATA ENGINEERING &amp; SQL</span>
-            <span class="mono text-xs text-slate-400">7,726 Districts</span>
-          </div>
-          <h3 class="mt-2 text-xl font-bold text-white">K-12 District Performance &amp; ROI</h3>
-          <p class="mt-3 text-sm text-slate-300 leading-relaxed flex-1">
-            Linked federal NCES F-33 finance records and EDFacts assessment scores in a normalized 3NF PostgreSQL database (Supabase). Used CTEs, <code class="text-sky-300">DENSE_RANK()</code>, and <code class="text-sky-300">NTILE(4)</code> quartiles to test whether classroom budget share drives higher Math &amp; ELA proficiency—surfaced via Streamlit &amp; a FastAPI/Three.js 3D map.
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">Python / Pandas</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">PostgreSQL (3NF)</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">FastAPI</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">Three.js</span>
-          </div>
-          <div class="mt-6 flex items-center gap-4 border-t border-slate-800 pt-4 text-sm font-semibold">
-            <a href="https://github.com/Reuelbelizaire/k12-district" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300">
-              GitHub Repo ↗
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 2: WildTrack -->
-      <article class="glass-card flex flex-col overflow-hidden rounded-2xl">
-        <!-- Replace src with your screenshot: assets/wildtrack-globe.png -->
-        <div class="relative flex h-48 items-center justify-center bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 border-b border-slate-800">
-          <span class="mono text-xs text-emerald-300/80 border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 rounded-lg">
-            [ Drop Screenshot: WildTrack 3D Globe &amp; Food Web ]
-          </span>
-        </div>
-        <div class="flex flex-1 flex-col p-6">
-          <div class="flex items-center justify-between">
-            <span class="mono text-xs font-semibold text-emerald-400">GEOSPATIAL &amp; FULL-STACK</span>
-            <span class="mono text-xs text-slate-400">GBIF API + AI</span>
-          </div>
-          <h3 class="mt-2 text-xl font-bold text-white">WildTrack Biodiversity Explorer</h3>
-          <p class="mt-3 text-sm text-slate-300 leading-relaxed flex-1">
-            Interactive wildlife tracking dashboard pulling live GPS-tagged occurrences from the GBIF API into Supabase. Features a 3D orthographic globe with density halos, a 12-month migration seasonality matrix, a NetworkX ecological food web, and AI-generated conservation briefings.
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">Streamlit</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">Plotly 3D</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">NetworkX</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">Supabase</span>
-          </div>
-          <div class="mt-6 flex items-center gap-4 border-t border-slate-800 pt-4 text-sm font-semibold">
-            <a href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300">
-              GitHub Repo ↗
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 3: The Sanctuary (Local-First Mentor LLM) -->
-      <article class="glass-card flex flex-col overflow-hidden rounded-2xl">
-        <!-- Replace src with your screenshot/GIF: assets/sanctuary-demo.gif -->
-        <div class="relative flex h-48 items-center justify-center bg-gradient-to-br from-[#0c2618] via-slate-900 to-[#08170f] border-b border-slate-800">
-          <span class="mono text-xs text-emerald-300/80 border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 rounded-lg">
-            [ Drop Demo GIF: The Sanctuary Mentor UI ]
-          </span>
-        </div>
-        <div class="flex flex-1 flex-col p-6">
-          <div class="flex items-center justify-between">
-            <span class="mono text-xs font-semibold text-sky-400">APPLIED AI / LLM OPS</span>
-            <span class="mono text-xs text-slate-400">QLoRA + DPO</span>
-          </div>
-          <h3 class="mt-2 text-xl font-bold text-white">The Sanctuary — Local-First Mentor LLM</h3>
-          <p class="mt-3 text-sm text-slate-300 leading-relaxed flex-1">
-            Fine-tuned a quantized Qwen open-weight model via QLoRA/DPO for senior data science mentorship. Built a FastAPI backend with tiered inference fallback (Local GPU <code class="text-sky-300">llama-server</code> → OpenRouter Free → DeepSeek) and persistent project memory synced to Supabase.
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">Unsloth / DPO</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">llama.cpp (GGUF)</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">FastAPI</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">Supabase</span>
-          </div>
-          <div class="mt-6 flex items-center gap-4 border-t border-slate-800 pt-4 text-sm font-semibold">
-            <a href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300">
-              GitHub Repo ↗
-            </a>
-            <span class="text-xs font-normal text-slate-400">Demo GIF recommended (keeps API keys safe)</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 4: NFL Crowd Bias Analysis -->
-      <article class="glass-card flex flex-col overflow-hidden rounded-2xl">
-        <!-- Replace src with your screenshot: assets/nfl-crowd-bias.png -->
-        <div class="relative flex h-48 items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border-b border-slate-800">
-          <span class="mono text-xs text-indigo-300/80 border border-indigo-400/30 bg-indigo-400/10 px-3 py-1.5 rounded-lg">
-            [ Drop Screenshot: AFC North Penalty Boxplot ]
-          </span>
-        </div>
-        <div class="flex flex-1 flex-col p-6">
-          <div class="flex items-center justify-between">
-            <span class="mono text-xs font-semibold text-indigo-400">STATISTICAL MODELING</span>
-            <span class="mono text-xs text-slate-400">265 Games (2018–22)</span>
-          </div>
-          <h3 class="mt-2 text-xl font-bold text-white">NFL Crowd Bias &amp; Penalty Differentials</h3>
-          <p class="mt-3 text-sm text-slate-300 leading-relaxed flex-1">
-            Leveraged the 2020 empty-stadium NFL season as a natural experiment on <code class="text-sky-300">nflverse</code> play-by-play data. Split penalties into discretionary vs. procedural fouls in R, finding visiting teams averaged +0.57 penalties in packed stadiums (<em>p</em> = 0.0192), while the empty-stadium shift was indistinguishable from zero.
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">R</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">nflverse</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">Regression</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">ggplot2</span>
-          </div>
-          <div class="mt-6 flex items-center gap-4 border-t border-slate-800 pt-4 text-sm font-semibold">
-            <a href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300">
-              GitHub Repo ↗
-            </a>
-          </div>
-        </div>
-      </article>
-      
-<!-- Project 5: AI Career Threat & Interaction Analysis -->
-      <article class="glass-card flex flex-col overflow-hidden rounded-2xl">
-        <!-- Replace src with your screenshot: assets/ai-threat-heatmap.png -->
-        <div class="relative flex h-48 items-center justify-center bg-gradient-to-br from-rose-950 via-slate-900 to-sky-950 border-b border-slate-800">
-          <span class="mono text-xs text-rose-300/80 border border-rose-400/30 bg-rose-400/10 px-3 py-1.5 rounded-lg">
-            [ Drop Screenshot: Sector × Income AI Threat Heatmap ]
-          </span>
-        </div>
-        <div class="flex flex-1 flex-col p-6">
-          <div class="flex items-center justify-between">
-            <span class="mono text-xs font-semibold text-rose-400">STATISTICAL MODELING</span>
-            <span class="mono text-xs text-slate-400">300 Roles · R</span>
-          </div>
-          <h3 class="mt-2 text-xl font-bold text-white">AI Career Threat &amp; Wage Interaction Analysis</h3>
-          <p class="mt-3 text-sm text-slate-300 leading-relaxed flex-1">
-            Joined the AI Career Threat Index with the federal SOC crosswalk (248 matched occupations, 0 lost rows) to test whether higher pay insulates workers from automation. Built a sector × income heatmap and interaction regression (R² = 0.595, ANOVA interaction p = 4.86 × 10⁻⁶), proving routine cognitive work—not low wages alone—drives AI exposure.
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">R / tidyverse</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">Regression (lm)</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">ANOVA</span>
-            <span class="mono rounded-md bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300">ggplot2</span>
-          </div>
-          <div class="mt-6 flex items-center gap-4 border-t border-slate-800 pt-4 text-sm font-semibold">
-            <a href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300">
-              GitHub Repo ↗
-            </a>
-          </div>
-        </div>
-      </article> 
-      
-    </div>
-  </section>
-
-  <!-- Technical Stack -->
-  <section id="stack" class="mx-auto max-w-6xl px-6 py-12">
-    <div class="glass-card rounded-2xl p-8">
-      <p class="mono text-xs font-semibold uppercase tracking-widest text-sky-400">Toolbox</p>
-      <h2 class="mt-1 text-2xl font-bold text-white">Core Technical Stack</h2>
-      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 text-sm">
-        <div>
-          <h3 class="font-semibold text-white mb-2">Languages &amp; Data</h3>
-          <p class="text-slate-400 leading-relaxed">Python, SQL (PostgreSQL), R, Pandas, NumPy, Statistical Modeling</p>
-        </div>
-        <div>
-          <h3 class="font-semibold text-white mb-2">Databases &amp; Pipelines</h3>
-          <p class="text-slate-400 leading-relaxed">3NF Schema Design, Supabase, SQLAlchemy, ETL Cleaning, Window Functions</p>
-        </div>
-        <div>
-          <h3 class="font-semibold text-white mb-2">Applied AI &amp; LLMs</h3>
-          <p class="text-slate-400 leading-relaxed">QLoRA / DPO (Unsloth), GGUF Quantization, llama.cpp, FastAPI Inference</p>
-        </div>
-        <div>
-          <h3 class="font-semibold text-white mb-2">Visualization &amp; Web</h3>
-          <p class="text-slate-400 leading-relaxed">Plotly, Streamlit, Three.js, React, Git/GitHub Pages</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About & Footer -->
-  <footer id="about" class="mx-auto max-w-6xl px-6 pt-8 pb-20">
-    <div class="border-t border-slate-800 pt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-      <div class="max-w-xl">
-        <h2 class="text-xl font-bold text-white">About Me</h2>
-        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-          Based in Tampa, FL, pursuing an M.S. in Applied Data Science with a B.S. in Computer Information Systems. Former NCAA collegiate athlete and current track &amp; field coach—bringing systematic discipline to data engineering, model evaluation, and product execution.
+        <p class="project-desc">
+          3NF PostgreSQL database in Supabase linking NCES F-33 finance and EDFacts assessment scores across 10,337+ active school districts, paired with an interactive Three.js 3D observatory and ROI scatter cube.
         </p>
-      </div>
-      <div class="flex items-center gap-4 text-sm font-medium">
-        <a href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-sky-400 transition">GitHub</a>
-        <span class="text-slate-700">·</span>
-        <a href="https://www.linkedin.com/in/reuel-belizaire-1b49ab261/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-sky-400 transition">LinkedIn</a>
-      </div>
-    </div>
-  </footer>
+        <div class="tech-stack">
+          <span>PostgreSQL</span><span>Supabase</span><span>FastAPI</span><span>Three.js</span><span>SQLAlchemy</span><span>Python</span>
+        </div>
+        <div class="gallery">
+          <img src="assets/k12/Screenshot%202026-12-23%20011743.png" alt="K-12 3D National U.S. Map" onclick="openLightbox(this.src)" />
+          <img src="assets/k12/Screenshot%202026-12-23%20011808.png" alt="K-12 3D State Drill-Down" onclick="openLightbox(this.src)" />
+          <img src="assets/k12/Screenshot%202026-12-23%20011838.png" alt="K-12 3D ROI Scatter Cube" onclick="openLightbox(this.src)" />
+          <img src="assets/k12/Screenshot%202026-12-23%20011901.png" alt="K-12 3D ROI Scatter Cube Alt View" onclick="openLightbox(this.src)" />
+        </div>
+        <a class="repo-link" href="https://github.com/Reuelbelizaire/k12-district" target="_blank" rel="noopener">View Repository &rarr;</a>
+      </section>
 
+      <!-- 2. The Sanctuary — Senior DS Mentor LLM -->
+      <section class="project-card">
+        <div class="project-header">
+          <h2>The Sanctuary — Senior DS Mentor LLM</h2>
+          <span class="badge">Applied AI · Local-First</span>
+        </div>
+        <p class="project-desc">
+          Custom Qwen3-4B / Qwen3.5-9B model fine-tuned with Unsloth (QLoRA SFT + DPO) and served via a 3-tier hybrid LLM routing architecture with persistent Supabase memory and an interactive 2D pixel-art workspace featuring seasonal themes.
+        </p>
+        <div class="tech-stack">
+          <span>Unsloth</span><span>QLoRA (SFT + DPO)</span><span>FastAPI</span><span>llama.cpp</span><span>Supabase</span><span>HTML5 Canvas</span>
+        </div>
+        <div class="gallery">
+          <img src="assets/sanctuary/Screenshot%202026-12-23%20004900.png" alt="The Sanctuary Normal Theme" onclick="openLightbox(this.src)" />
+          <img src="assets/sanctuary/Screenshot%202026-12-23%20005023.png" alt="The Sanctuary Autumn Theme" onclick="openLightbox(this.src)" />
+          <img src="assets/sanctuary/Screenshot%202026-12-23%20005049.png" alt="The Sanctuary Winter Theme" onclick="openLightbox(this.src)" />
+        </div>
+        <a class="repo-link" href="https://github.com/Reuelbelizaire/unsloth-mentor-llm" target="_blank" rel="noopener">View Repository &rarr;</a>
+      </section>
+
+      <!-- 3. WildTrack | Biodiversity Explorer -->
+      <section class="project-card">
+        <div class="project-header">
+          <h2>WildTrack | Biodiversity Explorer</h2>
+          <span class="badge">Python · Streamlit</span>
+        </div>
+        <p class="project-desc">
+          Live GBIF wildlife telemetry dashboard backed by paginated Supabase queries, featuring dynamic biome and AI-classified trophic diet treemaps, side-by-side photo rosters, and concise DeepSeek conservation briefings.
+        </p>
+        <div class="tech-stack">
+          <span>Python</span><span>Streamlit</span><span>Plotly</span><span>Supabase</span><span>GBIF API</span><span>DeepSeek SDK</span>
+        </div>
+        <div class="gallery">
+          <img src="assets/wildtrack/Screenshot%202026-12-23%20011113.png" alt="WildTrack Global Telemetry Map" onclick="openLightbox(this.src)" />
+          <img src="assets/wildtrack/Screenshot%202026-12-23%20011402.png" alt="WildTrack Biome & Habitat Treemap" onclick="openLightbox(this.src)" />
+          <img src="assets/wildtrack/Screenshot%202026-12-23%20011438.png" alt="WildTrack Field Report & Photo Profile" onclick="openLightbox(this.src)" />
+        </div>
+        <a class="repo-link" href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </section>
+
+      <!-- 4. NFL Crowd Bias & Referee Econometrics -->
+      <section class="project-card">
+        <div class="project-header">
+          <h2>NFL Crowd Bias &amp; Referee Econometrics</h2>
+          <span class="badge">R · Statistical Modeling</span>
+        </div>
+        <p class="project-desc">
+          Econometric regression analysis in R testing discretionary versus procedural referee penalties across 2018–2022 nflverse play-by-play data to evaluate crowd bias under varying attendance regimes.
+        </p>
+        <div class="tech-stack">
+          <span>R</span><span>nflverse</span><span>Linear Regression</span><span>ggplot2</span><span>Econometrics</span>
+        </div>
+        <div class="gallery">
+          <img src="assets/nfl-bias/Screenshot%202026-12-23%20005339.png" alt="NFL Penalty Distribution Boxplot" onclick="openLightbox(this.src)" />
+          <img src="assets/nfl-bias/Screenshot%202026-12-23%20005412.png" alt="NFL Crowd Bias Trend Plot" onclick="openLightbox(this.src)" />
+          <img src="assets/nfl-bias/Screenshot%202026-12-23%20005435.png" alt="NFL Regression Results Table" onclick="openLightbox(this.src)" />
+        </div>
+        <a class="repo-link" href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </section>
+
+      <!-- 5. AI Automation & Labor Market Risk Analysis -->
+      <section class="project-card">
+        <div class="project-header">
+          <h2>AI Automation &amp; Labor Market Risk Analysis</h2>
+          <span class="badge">R · Data Wrangling</span>
+        </div>
+        <p class="project-desc">
+          Joined an AI career threat index with SOC occupational classifications in R to quantify automation exposure across sectors, job roles, and income tiers.
+        </p>
+        <div class="tech-stack">
+          <span>R</span><span>tidyverse</span><span>ggplot2</span><span>SOC Data</span><span>Data Visualization</span>
+        </div>
+        <div class="gallery">
+          <img src="assets/ai-threat/question-slide.png" alt="AI Threat Research Question Slide" onclick="openLightbox(this.src)" />
+          <img src="assets/ai-threat/Screenshot%202026-12-23%20005511.png" alt="AI Threat Sector Heatmap" onclick="openLightbox(this.src)" />
+          <img src="assets/ai-threat/Screenshot%202026-12-23%20005530.png" alt="AI Threat Risk Distribution" onclick="openLightbox(this.src)" />
+        </div>
+        <a class="repo-link" href="https://github.com/Reuelbelizaire" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Lightbox Modal for full-size screenshot preview -->
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Full-size preview" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+  </script>
 </body>
 </html>
