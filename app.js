@@ -101,41 +101,34 @@ const PROJECTS = [
 const STACK = [
   {
     group: "Languages & Querying",
-    skills: [
-      { name: "SQL (PostgreSQL)", level: "Upper-Int.", tier: "high" },
-      { name: "Python", level: "Intermediate", tier: "mid" },
-      { name: "R", level: "Intermediate", tier: "mid" },
-      { name: "HTML / CSS / JS", level: "Fundamentals", tier: "mid" }
-    ]
+    skills: ["SQL (PostgreSQL)", "Python", "R", "HTML / CSS / JS"]
   },
   {
     group: "Data Engineering & DBs",
-    skills: [
-      { name: "Supabase / 3NF Design", level: "Upper-Int.", tier: "high" },
-      { name: "Pandas & ETL Cleaning", level: "Intermediate", tier: "mid" },
-      { name: "SQLAlchemy", level: "Intermediate", tier: "mid" },
-      { name: "Git / GitHub Pages", level: "Intermediate", tier: "mid" }
-    ]
+    skills: ["Supabase", "3NF Schema Design", "Pandas & ETL", "SQLAlchemy", "Git / GitHub Pages"]
   },
   {
     group: "Applied AI & LLMs",
-    skills: [
-      { name: "LLM APIs (DeepSeek/OpenRouter)", level: "Intermediate", tier: "mid" },
-      { name: "Unsloth (QLoRA / DPO)", level: "Intermediate", tier: "mid" },
-      { name: "llama.cpp (GGUF)", level: "Working", tier: "mid" },
-      { name: "FastAPI Inference", level: "Intermediate", tier: "mid" }
-    ]
+    skills: ["DeepSeek / OpenRouter APIs", "Unsloth (QLoRA / DPO)", "llama.cpp (GGUF)", "FastAPI"]
   },
   {
     group: "Stats & Visualization",
-    skills: [
-      { name: "Regression & ANOVA", level: "Intermediate", tier: "mid" },
-      { name: "Plotly / Streamlit", level: "Intermediate", tier: "mid" },
-      { name: "ggplot2 / tidyverse", level: "Intermediate", tier: "mid" },
-      { name: "Three.js (WebGL)", level: "Working", tier: "mid" }
-    ]
+    skills: ["Regression & ANOVA", "Plotly / Streamlit", "ggplot2 / tidyverse", "Three.js (WebGL)"]
   }
 ];
+
+// Render Technical Stack as clean pill tags
+STACK.forEach(group => {
+  const box = document.createElement("div");
+  box.className = "stack-group";
+  box.innerHTML = `
+    <h3>${group.group}</h3>
+    <div class="tags" style="margin-top: 0.75rem;">
+      ${group.skills.map(s => `<span class="tag mono">${s}</span>`).join("")}
+    </div>
+  `;
+  stackGrid.appendChild(box);
+});
 
 // ============================================================
 // 3. RENDER PROJECTS & STACK
