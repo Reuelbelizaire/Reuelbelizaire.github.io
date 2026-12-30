@@ -1,5 +1,3 @@
-const grid = document.getElementById("projects-grid");
-const stackGrid = document.getElementById("stack-grid");
 // ============================================================
 // 1. PROJECT DATA (Add future projects right here!)
 // ============================================================
@@ -98,7 +96,7 @@ const PROJECTS = [
 ];
 
 // ============================================================
-// 2. TECHNICAL STACK WITH PROFICIENCY LABELS
+// 2. TECHNICAL STACK (Clean pill tags)
 // ============================================================
 const STACK = [
   {
@@ -118,19 +116,6 @@ const STACK = [
     skills: ["Regression & ANOVA", "Plotly / Streamlit", "ggplot2 / tidyverse", "Three.js (WebGL)"]
   }
 ];
-
-// Render Technical Stack as clean pill tags
-STACK.forEach(group => {
-  const box = document.createElement("div");
-  box.className = "stack-group";
-  box.innerHTML = `
-    <h3>${group.group}</h3>
-    <div class="tags" style="margin-top: 0.75rem;">
-      ${group.skills.map(s => `<span class="tag mono">${s}</span>`).join("")}
-    </div>
-  `;
-  stackGrid.appendChild(box);
-});
 
 // ============================================================
 // 3. RENDER PROJECTS & STACK
@@ -169,12 +154,9 @@ STACK.forEach(group => {
   box.className = "stack-group";
   box.innerHTML = `
     <h3>${group.group}</h3>
-    ${group.skills.map(s => `
-      <div class="skill-row">
-        <span>${s.name}</span>
-        <span class="skill-level mono ${s.tier === "mid" ? "mid" : ""}">${s.level}</span>
-      </div>
-    `).join("")}
+    <div class="tags" style="margin-top: 0.75rem;">
+      ${group.skills.map(s => `<span class="tag mono">${s}</span>`).join("")}
+    </div>
   `;
   stackGrid.appendChild(box);
 });
