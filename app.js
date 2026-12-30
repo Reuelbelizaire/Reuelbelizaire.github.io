@@ -1,3 +1,5 @@
+const grid = document.getElementById("projects-grid");
+const stackGrid = document.getElementById("stack-grid");
 // ============================================================
 // 1. PROJECT DATA (Add future projects right here!)
 // ============================================================
